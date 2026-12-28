@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+demo/sample/
+demo_out/
+video/frames/
