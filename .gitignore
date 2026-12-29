@@ -4,3 +4,5 @@ __pycache__/
 demo/sample/
 demo_out/
 video/frames/
+video/voice/*.aiff
+video/voice/_mix.wav

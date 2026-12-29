@@ -68,6 +68,19 @@ python3 scripts/photo_dedupe.py scan --root ~/Pictures --root ~/Desktop
 - 已验证：合成数据上的分组、保留规则、拒绝清空、改动跳过、移废纸篓、撤销、HTTP 接口；真实 2,577 文件的扫描与页面渲染
 - 未验证：Windows 与 Linux（缩略图依赖 macOS 的 `sips` / `qlmanage`，其他平台会退化成占位图标）；超过 10 万文件的图库性能
 
+## 演示视频
+
+`assets/video-9x16.mp4`（竖版，1080×1920）和 `assets/video-16x9.mp4`（横版，1920×1080），约 31 秒，带中文口播和配乐。
+
+- 画面由 `video/scene.html` 渲染成 8 张截图（`video/frames/`，不入库）
+- 口播用 macOS 自带语音 `Tingting`，文字在 `video/voice/lines.txt`，用 `video/make_voice.sh` 生成
+- 配乐由 `video/make_music.py` 纯代码合成，没有使用任何版权素材
+- 合成脚本：`video/build_voiced.py`
+
+```bash
+python3 video/build_voiced.py        # 需要先有 video/frames/{v,h}/s1..8.png
+```
+
 ## 作为 Agent 技能使用
 
 仓库根目录的 `SKILL.md` 描述了让 Agent 代跑扫描、解读结果、执行清理的约定，可直接放进支持技能包的客户端（Claude Code、Ducc 等）。没有技能机制的客户端，按 README 的三条命令用即可。
