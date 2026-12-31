@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""把 video/frames/{v,h}/s1..8.png + video/voice/s1..8.aiff + 合成音乐 合成为带配音和配乐的演示视频。
+"""把 video/frames/{v,h}/s1..8.png + video/voice/s1..8.wav + 合成音乐 合成为带配音和配乐的演示视频。
 
-依赖 ffmpeg；配音用 macOS 的 say（中文 Tingting），配乐由 make_music.py 纯代码合成。
+依赖 ffmpeg；配音用本地 Qwen3-TTS（音色 serena，见 video/make_voice.py），配乐由 make_music.py 纯代码合成。
 
 输出:
     assets/video-9x16.mp4   小红书竖版
@@ -87,7 +87,7 @@ def build_video(aspect: str, plans: list[dict], audio_path: Path) -> Path:
 
 
 def build_audio(plans: list[dict], total: float, out_path: Path) -> Path:
-    voices = sorted((ROOT / "video" / "voice").glob("s*.aiff"), key=lambda p: int(p.stem[1:]))
+    voices = sorted((ROOT / "video" / "voice").glob("s*.wav"), key=lambda p: int(p.stem[1:]))
     assert len(voices) == len(plans), (len(voices), len(plans))
 
     music_wav = out_path.parent / "_music.wav"
@@ -122,7 +122,7 @@ def build_audio(plans: list[dict], total: float, out_path: Path) -> Path:
 
 def main() -> None:
     voice_dir = ROOT / "video" / "voice"
-    voices = sorted(voice_dir.glob("s*.aiff"), key=lambda p: int(p.stem[1:]))
+    voices = sorted(voice_dir.glob("s*.wav"), key=lambda p: int(p.stem[1:]))
     if len(voices) != 8:
         raise SystemExit(f"需要 8 条配音，当前 {len(voices)} 条：{voice_dir}")
     vds = [probe_duration(v) for v in voices]

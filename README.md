@@ -73,11 +73,12 @@ python3 scripts/photo_dedupe.py scan --root ~/Pictures --root ~/Desktop
 `assets/video-9x16.mp4`（竖版，1080×1920）和 `assets/video-16x9.mp4`（横版，1920×1080），约 31 秒，带中文口播和配乐。
 
 - 画面由 `video/scene.html` 渲染成 8 张截图（`video/frames/`，不入库）
-- 口播用 macOS 自带语音 `Tingting`，文字在 `video/voice/lines.txt`，用 `video/make_voice.sh` 生成
+- 口播用本地 Qwen3-TTS（mlx-audio，音色 serena），文字在 `video/voice/lines.txt`，用 `video/make_voice.py` 生成（需要模型目录；wav 不入库）
 - 配乐由 `video/make_music.py` 纯代码合成，没有使用任何版权素材
 - 合成脚本：`video/build_voiced.py`
 
 ```bash
+python3 video/make_voice.py <模型目录>   # 生成 video/voice/s1..8.wav
 python3 video/build_voiced.py        # 需要先有 video/frames/{v,h}/s1..8.png
 ```
 
