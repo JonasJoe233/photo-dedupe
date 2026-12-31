@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把 video/frames/{v,h}/s1..8.png + video/voice/s1..8.wav + 合成音乐 合成为带配音和配乐的演示视频。
 
-依赖 ffmpeg；配音用本地 Qwen3-TTS（音色 serena，见 video/make_voice.py），配乐由 make_music.py 纯代码合成。
+依赖 ffmpeg；配音用 CapCut MCP 同一音色「亲切女声」（见 video/make_voice.mjs），配乐由 make_music.py 纯代码合成。
 
 输出:
     assets/video-9x16.mp4   小红书竖版

@@ -70,15 +70,15 @@ python3 scripts/photo_dedupe.py scan --root ~/Pictures --root ~/Desktop
 
 ## 演示视频
 
-`assets/video-9x16.mp4`（竖版，1080×1920）和 `assets/video-16x9.mp4`（横版，1920×1080），约 31 秒，带中文口播和配乐。
+`assets/video-9x16.mp4`（竖版，1080×1920）和 `assets/video-16x9.mp4`（横版，1920×1080），约 34 秒，带中文口播和配乐。
 
 - 画面由 `video/scene.html` 渲染成 8 张截图（`video/frames/`，不入库）
-- 口播用本地 Qwen3-TTS（mlx-audio，音色 serena），文字在 `video/voice/lines.txt`，用 `video/make_voice.py` 生成（需要模型目录；wav 不入库）
+- 口播用 CapCut MCP（剪映官方海外版）的同一个音色「亲切女声」生成 8 句，文字在 `video/voice/lines.txt`，用 `video/make_voice.mjs` 生成（需要已登录 CapCut MCP 的本地客户端；音频文件不入库）
 - 配乐由 `video/make_music.py` 纯代码合成，没有使用任何版权素材
 - 合成脚本：`video/build_voiced.py`
 
 ```bash
-python3 video/make_voice.py <模型目录>   # 生成 video/voice/s1..8.wav
+node video/make_voice.mjs            # 生成 video/voice/s1..8.wav（需 CapCut MCP）
 python3 video/build_voiced.py        # 需要先有 video/frames/{v,h}/s1..8.png
 ```
 

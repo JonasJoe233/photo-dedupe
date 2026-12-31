@@ -6,4 +6,6 @@ demo_out/
 video/frames/
 video/voice/*.aiff
 video/voice/*.wav
+video/voice/*.mp3
+video/voice/*.json
 video/voice/_mix.wav
