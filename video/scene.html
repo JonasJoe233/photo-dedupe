@@ -56,6 +56,14 @@
   body.h .big { font-size: 15vh; }
   body.h .two { grid-template-columns: 1.1fr .9fr; }
   body.h .shot { max-height: 66vh; }
+
+  .srcs { display: flex; flex-wrap: wrap; gap: 1.2vh 1.4vw; }
+  .tag { display: inline-flex; align-items: center; border: 1px solid #3a3a36; border-radius: 99px; padding: .9vh 1.8vw; font-size: 2.4vh; color: #d8d5cd; background: var(--card); }
+  .names { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: #bdb9ae; font-size: 2.1vh; line-height: 1.7; word-break: break-all; }
+  .pain { border-color: #5a2a1a !important; color: #ffb08f !important; }
+  .safe { border-color: #2f5a3a !important; color: #9fe0b5 !important; }
+  body.v .tag { font-size: 2vh; padding: .8vh 2.6vw; }
+  body.v .names { font-size: 1.9vh; }
 </style>
 </head>
 <body>
@@ -71,50 +79,65 @@ const shot = new URL('../assets/screenshot-review.png', location.href).href;
 
 const scenes = {
   1: () => `
-    <div class="kicker">本地清理 · 实拍</div>
-    <h1>下载文件夹里<br><span class="hl">一千张图</span><br>一半是重复的</h1>
-    <div class="sub">截图、AI 生成图、下载的素材、手机备份……<br>同一张图，四个名字。</div>`,
+    <div class="kicker">你是不是也这样</div>
+    <h1>同一张照片<br>存了<span class="hl">四个地方</span><br><span style="font-size:.52em;color:var(--muted);font-weight:600">四个名字</span></h1>
+    <div class="srcs">
+      <span class="tag">手机相册</span><span class="tag">微信</span><span class="tag">网盘下载</span><span class="tag">移动硬盘备份</span>
+    </div>
+    <div class="names">IMG_3301.jpg<br>微信图片_2024.jpg<br>海边日落.jpg<br>photo (1).jpg</div>`,
   2: () => `
+    <div class="kicker">想清理，又不敢下手</div>
+    <h1>名字不一样<br><span class="hl">谁知道是不是<br>同一张</span></h1>
+    <div class="chain">
+      <div class="box">不点开，认不出来</div>
+      <div class="box pain">删错了，原图就没了</div>
+      <div class="box">该删哪张，没人说得清</div>
+    </div>
+    <div class="sub">几千张照片，一张张点开对比？</div>`,
+  3: () => `
+    <div class="kicker">现有的办法</div>
+    <h1>上云 + 识图<br><span class="hl">照片就离手了</span></h1>
+    <div class="chain">
+      <div class="box">上传到云端</div>
+      <div class="box">授权整个相册</div>
+      <div class="box">AI 识图</div>
+    </div>
+    <div class="sub">里面有证件、有家人。你放心吗？</div>`,
+  4: () => `
+    <div class="kicker">我们换了个思路</div>
+    <h1>不上传，不联网<br><span class="hl2">就在自己电脑上</span></h1>
+    <div class="chain">
+      <div class="box">文件名<br><span class="mono">找线索</span></div><div class="arrow">→</div>
+      <div class="box">大小先筛<br><span class="mono">不同直接排除</span></div><div class="arrow">→</div>
+      <div class="box">SHA-256<br><span class="mono">比对内容</span></div><div class="arrow">→</div>
+      <div class="box safe">逐字节一致<br><span class="mono">才算重复</span></div>
+    </div>
+    <div class="sub">文件名只是线索，哈希才是证据。</div>`,
+  5: () => `
+    <div class="kicker">真实数据 · 很反直觉</div>
+    <div class="row">
+      <div class="stat"><div class="n" style="color:var(--accent)">211</div><div class="l">组 名字一样<br>内容完全不一样</div></div>
+      <div class="stat"><div class="n" style="color:var(--accent2)">83</div><div class="l">组 内容一模一样<br>名字毫无关系</div></div>
+    </div>
+    <div class="sub">只看文件名：这 211 组会删错，那 83 组会漏掉。</div>`,
+  6: () => `
     <div class="kicker">我自己的 Mac</div>
     <div class="row">
-      <div class="stat"><div class="n">2,577</div><div class="l">个媒体文件</div></div>
-      <div class="stat"><div class="n hl" style="color:var(--accent)">129</div><div class="l">组重复</div></div>
+      <div class="stat"><div class="n">129</div><div class="l">组重复</div></div>
+      <div class="stat"><div class="n">180</div><div class="l">个副本可清</div></div>
       <div class="stat"><div class="n">84.6<span style="font-size:4vh">MB</span></div><div class="l">可释放空间</div></div>
     </div>
-    <div class="sub">扫描只用了 1.1 秒。</div>`,
-  3: () => `
-    <div class="kicker">反直觉 · 一</div>
-    <h1>名字一样<br><span class="hl">内容却不一样</span></h1>
-    <div class="row"><div class="big">211</div><div class="sub">组同名文件<br>其实是不同的图</div></div>
-    <div class="sub">按文件名清理，这些会被删错。</div>`,
-  4: () => `
-    <div class="kicker">反直觉 · 二</div>
-    <h1>内容一模一样<br><span class="hl2">名字完全不同</span></h1>
-    <div class="row"><div class="big" style="color:var(--accent2)">83</div><div class="sub">组真重复<br>文件名毫无关系</div></div>
-    <div class="sub">按文件名清理，这些会被漏掉。</div>`,
-  5: () => `
-    <div class="kicker">做法</div>
-    <h1>文件名找线索<br>哈希下结论</h1>
-    <div class="chain">
-      <div class="box">两份文件</div><div class="arrow">→</div>
-      <div class="box">大小不同？<br><span class="mono">直接排除</span></div><div class="arrow">→</div>
-      <div class="box">大小相同<br><span class="mono">SHA-256</span></div><div class="arrow">→</div>
-      <div class="box" style="border-color:#3c6">逐字节一致<br><span class="mono">才是重复</span></div>
-    </div>
-    <div class="sub">只给同大小的文件算哈希：2 GB 目录 1.1 秒扫完。</div>`,
-  6: () => `
-    <div class="kicker">逐组看，点一下</div>
-    <img class="shot" src="${shot}" alt="">
-    `,
+    <div class="row">
+      <div class="stat"><div class="n">1.1<span style="font-size:4vh">秒</span></div><div class="l">扫完 2,577 个文件</div></div>
+    </div>`,
   7: () => `
-    <div class="kicker">安全边界</div>
-    <h1>只进废纸篓<br><span class="hl">随时能反悔</span></h1>
+    <div class="kicker">每一组，都由你决定</div>
+    <img class="shot" src="${shot}" alt="">
     <div class="chain">
       <div class="pill"><span class="dot"></span>每组至少留一份</div>
-      <div class="pill"><span class="dot g"></span>删除前重新校验</div>
-      <div class="pill"><span class="dot b"></span>一键撤销上一批</div>
-    </div>
-    <div class="sub">不联网，不上传，不做永久删除。</div>`,
+      <div class="pill"><span class="dot g"></span>删前重新校验</div>
+      <div class="pill"><span class="dot b"></span>一键撤销</div>
+    </div>`,
   8: () => `
     <div class="kicker">工具在这里</div>
     <h1>photo-dedupe</h1>
@@ -122,9 +145,10 @@ const scenes = {
     <div class="row" style="gap:2vw">
       <div class="pill">纯 Python 标准库</div>
       <div class="pill">macOS 双击就能跑</div>
+      <div class="pill">不联网、不上传</div>
       <div class="pill">MIT</div>
     </div>
-    <div class="sub">先拿演示数据试，再动自己的照片。</div>`,
+    <div class="sub">先拿演示数据试，再动你自己的照片。</div>`,
 };
 
 document.getElementById('frame').innerHTML = (scenes[scene] || scenes[1])();

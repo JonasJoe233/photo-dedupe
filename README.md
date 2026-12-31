@@ -70,7 +70,7 @@ python3 scripts/photo_dedupe.py scan --root ~/Pictures --root ~/Desktop
 
 ## 演示视频
 
-`assets/video-9x16.mp4`（竖版，1080×1920）和 `assets/video-16x9.mp4`（横版，1920×1080），约 34 秒，带中文口播和配乐。
+`assets/video-9x16.mp4`（竖版，1080×1920）和 `assets/video-16x9.mp4`（横版，1920×1080），约 65 秒，带中文口播和配乐。叙事顺序：痛点场景（同一张照片存了好几个地方、名字各不相同）→ 为什么不敢删 → 云端识图的隐私顾虑 → 本地方案：文件名找线索、哈希下结论 → 真实数据 → 结果 → 逐组确认可撤销 → 开源地址。
 
 - 画面由 `video/scene.html` 渲染成 8 张截图（`video/frames/`，不入库）
 - 口播用 CapCut MCP（剪映官方海外版）的同一个音色「亲切女声」生成 8 句，文字在 `video/voice/lines.txt`，用 `video/make_voice.mjs` 生成（需要已登录 CapCut MCP 的本地客户端；音频文件不入库）
